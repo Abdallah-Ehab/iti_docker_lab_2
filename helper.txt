@@ -1,0 +1,16 @@
+docker volume create html_vol
+docker volume create config_vol
+
+
+docker run -d \
+--name nginx-bind-mount \
+-v ~/Desktop/iti_docker/lab_2/html_vol:/usr/share/nginx/html \
+-v ~/Desktop/iti_docker/lab_2/config_vol:/etc/nginx/config.d/ \
+nginx
+
+docker run -d \
+--name nginx-bind-mount2 \
+-v ~/Desktop/iti_docker/lab_2/html_vol:/usr/share/nginx/html \
+-v ~/Desktop/iti_docker/lab_2/config_vol:/etc/nginx/config.d/ \
+-p 8082:80 \
+nginx
